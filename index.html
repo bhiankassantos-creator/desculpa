@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Você me perdoa?</title>
+  <style>
+    :root {
+      --bg: #f6f6f6;      /* neutro */
+      --text: #333;       /* texto neutro */
+      --accent: #d63384;  /* rosé para o SIM */
+      --dark: #1a1a1a;    /* para o NÃO */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .screen {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: clamp(1.4rem, 2.8vw + 0.8rem, 2.4rem);
+    }
+
+    .options { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .08s ease, box-shadow .2s ease, opacity .2s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,.08);
+    }
+    button:active { transform: translateY(1px) scale(.99); }
+    button:focus-visible { outline: 2px solid #8885; outline-offset: 3px; }
+
+    .btn-sim { background: var(--accent); color: #fff; }
+    .btn-nao { background: var(--dark); color: #fff; }
+
+    .hidden { display: none !important; }
+
+    /*
+      TELAS DE RESPOSTA
+      Usam padrões de fundo gerados por SVG inline (data URI),
+      então NADA depende de links externos. Funciona offline.
+    */
+    .resposta {
+      display: none; /* fica invisível até a escolha */
+      width: 100%;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* SIM — fundo branco com corações rosas */
+    .pattern-hearts {
+      background-color: #fff;
+      /* bloco SVG com o emoji 💖 como padrão repetido */
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><text x='10' y='44' font-size='40'>💖</text></svg>");
+      background-size: 56px 56px;
+      background-repeat: repeat;
+      color: var(--accent);
+    }
+
+    .card-sim {
+      background: rgba(255,255,255,.92);
+      color: var(--accent);
+      border-radius: 18px;
+      padding: clamp(16px, 3vw + 8px, 28px);
+      max-width: 920px;
+      line-height: 1.6;
+      font-size: clamp(1rem, 1.2vw + .9rem, 1.25rem);
+      box-shadow: 0 12px 30px rgba(214,51,132,.20);
+    }
+
+    /* NÃO — fundo preto com emojis de choro */
+    .pattern-cry {
+      background-color: #000; /* preto sólido por baixo */
+      /* padrão com o emoji 😭 repetido */
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><text x='6' y='42' font-size='40'>😭</text></svg>");
+      background-size: 52px 52px;
+      background-repeat: repeat;
+      color: #fff;
+    }
+
+    /* Opcional: uma faixa de rodapé discreta no NÃO */
+    .ribbon {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      font-size: .95rem; opacity: .9; padding: 6px 12px; border-radius: 12px; background: rgba(0,0,0,.55); color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- TELA INICIAL -->
+  <section id="pergunta" class="screen">
+    <h1>Você me perdoa por ontem? 🥺</h1>
+    <div class="options">
+      <button class="btn-sim" onclick="responder('sim')">SIM</button>
+      <button class="btn-nao" onclick="responder('nao')">NÃO</button>
+    </div>
+  </section>
+
+  <!-- RESPOSTA: SIM -->
+  <section id="resposta-sim" class="resposta pattern-hearts">
+    <div class="card-sim">
+      Desculpa por te ignorar por mais de 12 horas, eu te amo muito e não quero ficar brigada com você.<br/>
+      Mas eu fiquei chateada e senti que você não se importou. Desculpa. ❤️
+    </div>
+  </section>
+
+  <!-- RESPOSTA: NÃO -->
+  <section id="resposta-nao" class="resposta pattern-cry">
+    <div class="ribbon">ok… eu vou insistir mais tarde 😭</div>
+  </section>
+
+  <script>
+    function responder(opcao) {
+      // esconde a pergunta
+      document.getElementById('pergunta').classList.add('hidden');
+      // mostra a tela conforme a resposta
+      var alvo = document.getElementById('resposta-' + opcao);
+      if (alvo) {
+        alvo.style.display = 'flex';
+      }
+    }
+  </script>
+</body>
+</html>
